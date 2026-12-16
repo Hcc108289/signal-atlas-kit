@@ -1,0 +1,51 @@
+:root{color-scheme:light;--paper:#f2f6f0;--ink:#1c3632;--dim:#4d6963;--jade:#166b58;--forest:#122d2d;
+--light:#ecf5ed;--line:#ccdcd2;--accent:#9b4d27;--violet:#d5c4f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+main{max-width:1030px;margin:auto;padding:21px 23px 38px}
+header{border-top:4px solid var(--ink);padding:12px 0 5px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.023em}
+h1{font-size:clamp(29px,5.4vw,57px);margin:.41rem 0 .61rem}
+h2{font-size:clamp(23px,4vw,35px);margin:.15rem 0 .58rem}h3{font-size:1.13rem;margin:.46rem 0}
+p{margin:.42rem 0 .72rem}.lead{color:var(--dim);max-width:46rem}
+.eyebrow,.stage,.bench-label{font-weight:800;letter-spacing:.08em;font-size:.76rem;margin:0;color:var(--dim)}
+.eyebrow,.bench-label{font-family:ui-monospace,Consolas,monospace}
+.stage{display:block;color:var(--jade);margin-bottom:.49rem}
+.bench{padding:.91rem .96rem .66rem;margin:.8rem 0;border-radius:8px;background:var(--forest);color:#e5f2e9;border:1px solid #163b39}
+.bench-label{color:#a9cbbd}.bench h2{font-size:clamp(19px,3vw,28px);margin:.23rem 0 .52rem}
+.bench p{font-size:.89rem;color:#c8ded3}.bench-tools{display:flex;flex-wrap:wrap;gap:7px 9px;margin:.7rem 0}
+.bench-tools button{background:#edf5ed;border:1px solid #d2e5d8;color:#164740;min-height:47px}
+.bench-tools button[aria-pressed="false"]{background:#c0d4ca;border-color:#89a99b}
+.bench-tools button canvas{width:24px;height:24px;margin-right:5px;display:block}
+.bench-tools button{display:flex;align-items:center;justify-content:center}
+.signal{display:block;width:100%;background:#112927;border:1px solid #284f4a;border-radius:5px;margin:.53rem 0}
+.signal .graticule{stroke:#31554c;stroke-width:1}
+.signal-line{fill:none;stroke:#78d8b5;stroke-width:2.7;stroke-linejoin:round}
+.sample-dot{fill:#e7f8ed;stroke:#132c2a;stroke-width:1.4}.sample-stem{stroke:#87bbab;stroke-width:1;stroke-dasharray:3 4}
+.marker-line{stroke:#eeb47e;stroke-width:1.6;stroke-dasharray:4 3}
+.marker-dot{fill:#f4b87e;stroke:#142d2b;stroke-width:1}
+button,select{font:inherit;color:var(--jade);background:#fafdF7;border:1px solid #9cb7ab;border-radius:5px;min-height:44px;padding:6px 12px}
+button{cursor:pointer;font-weight:720}
+button:hover{background:#e7f3eb}
+button[aria-pressed="true"]:not(.bench button){border-color:var(--jade);background:var(--jade);color:white}
+a{color:var(--jade);text-decoration:underline;text-underline-offset:.19em}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench button:focus-visible{outline-color:#f1b67e}
+.control-row{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:flex-end;margin:.58rem 0 .8rem}
+label.field{display:grid;gap:3px;font-size:.92rem;font-weight:730}
+section{border-top:1px solid var(--line);padding-top:1.08rem;margin:1.1rem 0 1.6rem}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:.7rem 0}
+article{border:1px solid var(--line);border-radius:5px;background:#fbfdf8;padding:9px 13px;overflow-wrap:anywhere}
+article.old{background:#fff2e7;border-top:3px solid var(--accent)}
+article.fixed{border-top:3px solid var(--jade)}
+.zoom{width:96px;height:96px;image-rendering:pixelated;border:1px solid #c2d0c5}
+.grid-alpha{background-color:#f4f9f1;background-image:conic-gradient(#dceadf 25%,transparent 0 50%,#dceadf 0 75%,transparent 0);background-size:16px 16px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.33rem .4rem}
+td canvas{display:inline-block;vertical-align:middle}th[scope="row"]{font-size:.86rem;white-space:nowrap}
+.note{color:var(--dim);font-size:.9rem}.focus-proof{padding:9px 13px;background:#eaf4eb;border-left:3px solid var(--jade);margin:.73rem 0}
+details{border:1px solid var(--line);border-radius:5px;background:#fbfdf8;padding:7px 13px;margin:.7rem 0}
+summary{min-height:38px;cursor:pointer;font-weight:740;padding:5px 0}code{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:.72rem;color:var(--dim);font-size:.88rem}
+@media(max-width:620px){main{padding:15px 15px 29px}.trio{grid-template-columns:1fr}
+.bench{padding:.7rem .67rem .5rem}.bench-tools{gap:5px}.bench-tools button{padding:4px 8px;font-size:.92rem}
+.bench-tools button canvas{margin-right:3px}}
