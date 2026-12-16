@@ -1,0 +1,2 @@
+# What the comparison measures
+A same-information professional can crop correct rectangles using the engine's native atlas resource and the original sheet. Compare the exact affected rectangle, reference crop, unchanged neighboring art, and recovery when each side can see the same data. A format validator alone would not establish the engine read the intended pixels. The planned technical recommendation is a narrow correction, not an assertion that a stronger tool cannot match it. No external human panel, rework minutes or artistic preference statistics are recorded.
