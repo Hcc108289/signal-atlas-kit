@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-cvyQ8a26Yb+cJggwEjgDd75hlQM3xB5Uks5WyfJp/NI='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Signal Atlas Kit | 图标裁框复验</title><style>:root{color-scheme:light;--paper:#f2f6f0;--ink:#1c3632;--dim:#4d6963;--jade:#166b58;--forest:#122d2d;
+--light:#ecf5ed;--line:#ccdcd2;--accent:#9b4d27;--violet:#d5c4f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+main{max-width:1030px;margin:auto;padding:21px 23px 38px}
+header{border-top:4px solid var(--ink);padding:12px 0 5px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.023em}
+h1{font-size:clamp(29px,5.4vw,57px);margin:.41rem 0 .61rem}
+h2{font-size:clamp(23px,4vw,35px);margin:.15rem 0 .58rem}h3{font-size:1.13rem;margin:.46rem 0}
+p{margin:.42rem 0 .72rem}.lead{color:var(--dim);max-width:46rem}
+.eyebrow,.stage,.bench-label{font-weight:800;letter-spacing:.08em;font-size:.76rem;margin:0;color:var(--dim)}
+.eyebrow,.bench-label{font-family:ui-monospace,Consolas,monospace}
+.stage{display:block;color:var(--jade);margin-bottom:.49rem}
+.bench{padding:.91rem .96rem .66rem;margin:.8rem 0;border-radius:8px;background:var(--forest);color:#e5f2e9;border:1px solid #163b39}
+.bench-label{color:#a9cbbd}.bench h2{font-size:clamp(19px,3vw,28px);margin:.23rem 0 .52rem}
+.bench p{font-size:.89rem;color:#c8ded3}.bench-tools{display:flex;flex-wrap:wrap;gap:7px 9px;margin:.7rem 0}
+.bench-tools button{background:#edf5ed;border:1px solid #d2e5d8;color:#164740;min-height:47px}
+.bench-tools button[aria-pressed="false"]{background:#c0d4ca;border-color:#89a99b}
+.bench-tools button canvas{width:24px;height:24px;margin-right:5px;display:block}
+.bench-tools button{display:flex;align-items:center;justify-content:center}
+.signal{display:block;width:100%;background:#112927;border:1px solid #284f4a;border-radius:5px;margin:.53rem 0}
+.signal .graticule{stroke:#31554c;stroke-width:1}
+.signal-line{fill:none;stroke:#78d8b5;stroke-width:2.7;stroke-linejoin:round}
+.sample-dot{fill:#e7f8ed;stroke:#132c2a;stroke-width:1.4}.sample-stem{stroke:#87bbab;stroke-width:1;stroke-dasharray:3 4}
+.marker-line{stroke:#eeb47e;stroke-width:1.6;stroke-dasharray:4 3}
+.marker-dot{fill:#f4b87e;stroke:#142d2b;stroke-width:1}
+button,select{font:inherit;color:var(--jade);background:#fafdF7;border:1px solid #9cb7ab;border-radius:5px;min-height:44px;padding:6px 12px}
+button{cursor:pointer;font-weight:720}
+button:hover{background:#e7f3eb}
+button[aria-pressed="true"]:not(.bench button){border-color:var(--jade);background:var(--jade);color:white}
+a{color:var(--jade);text-decoration:underline;text-underline-offset:.19em}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench button:focus-visible{outline-color:#f1b67e}
+.control-row{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:flex-end;margin:.58rem 0 .8rem}
+label.field{display:grid;gap:3px;font-size:.92rem;font-weight:730}
+section{border-top:1px solid var(--line);padding-top:1.08rem;margin:1.1rem 0 1.6rem}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:.7rem 0}
+article{border:1px solid var(--line);border-radius:5px;background:#fbfdf8;padding:9px 13px;overflow-wrap:anywhere}
+article.old{background:#fff2e7;border-top:3px solid var(--accent)}
+article.fixed{border-top:3px solid var(--jade)}
+.zoom{width:96px;height:96px;image-rendering:pixelated;border:1px solid #c2d0c5}
+.grid-alpha{background-color:#f4f9f1;background-image:conic-gradient(#dceadf 25%,transparent 0 50%,#dceadf 0 75%,transparent 0);background-size:16px 16px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.33rem .4rem}
+td canvas{display:inline-block;vertical-align:middle}th[scope="row"]{font-size:.86rem;white-space:nowrap}
+.note{color:var(--dim);font-size:.9rem}.focus-proof{padding:9px 13px;background:#eaf4eb;border-left:3px solid var(--jade);margin:.73rem 0}
+details{border:1px solid var(--line);border-radius:5px;background:#fbfdf8;padding:7px 13px;margin:.7rem 0}
+summary{min-height:38px;cursor:pointer;font-weight:740;padding:5px 0}code{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:.72rem;color:var(--dim);font-size:.88rem}
+@media(max-width:620px){main{padding:15px 15px 29px}.trio{grid-template-columns:1fr}
+.bench{padding:.7rem .67rem .5rem}.bench-tools{gap:5px}.bench-tools button{padding:4px 8px;font-size:.92rem}
+.bench-tools button canvas{margin-right:3px}}
+</style></head>
+<body><main><header><p class="eyebrow">SIGNAL ATLAS KIT · 原创工具栏资产</p>
+<h1>图标没坏，是裁框偏了</h1>
+<p class="lead">三件原创二维图标用于同一条信号时间轴。下面是用同一张图集实际导入的工具台；切换旧框和修复框，看同一套资源的实际差别。</p></header>
+<p id="load-status" class="focus-proof" role="status">正在解码包内的图集；没有连接外部服务。</p>
+<div id="gallery-controls" hidden>
+<div class="control-row" aria-label="导入裁框"><button type="button" id="mode-fixed" aria-pressed="true">使用修复框</button>
+<button type="button" id="mode-old" aria-pressed="false">试用旧裁框（有误）</button></div>
+<div class="bench"><p class="bench-label">A / 演示界面　信号采集台</p><h2>示波、采样与时间标记</h2>
+<p id="mode-info" role="status">当前用已修框；三件图标均来自实际合并图集。</p>
+<div class="bench-tools" aria-label="图层切换"><button type="button" id="tool-scope" aria-pressed="false"><canvas id="tool-canvas-scope" width="24" height="24" aria-hidden="true"></canvas>示波</button><button type="button" id="tool-samples" aria-pressed="false"><canvas id="tool-canvas-samples" width="24" height="24" aria-hidden="true"></canvas>采样</button><button type="button" id="tool-marker" aria-pressed="false"><canvas id="tool-canvas-marker" width="24" height="24" aria-hidden="true"></canvas>标记</button></div>
+<svg class="signal" id="signal" viewBox="0 0 624 174" role="img" aria-label="示波台上的虚构波形，采样点和标记可用按钮切换"></svg>
+<p id="layers" role="status">可见图层：示波、采样。</p></div>
+<section><span class="stage">B / 定位问题</span><h2>相同原图，三种看法</h2>
+<p>以「采样」为例，原矢量完整，但原来的图集读取框从 x=39 开始，偏了 7 像素。修复只把 x 改回 32，不重绘图标。</p>
+<div class="control-row"><label class="field" for="asset-selector">对照图标
+<select id="asset-selector"><option value="samples">采样</option><option value="scope">示波</option><option value="marker">标记</option></select></label>
+<label class="field" for="density-selector">透明 PNG 像素密度
+<select id="density-selector"><option value="24">24 px · 原生 1×</option><option value="48">48 px · 2×</option></select></label></div>
+<div class="trio">
+<article><h3>独立源矢量</h3><canvas id="source-canvas" width="24" height="24" class="zoom grid-alpha" role="img" aria-label="单枚源SVG的24像素栅格放大"></canvas>
+<p class="note">直接从单枚 SVG 解码，不依赖图集裁框。</p></article>
+<article class="old"><h3>旧裁框</h3><canvas id="old-canvas" width="24" height="24" class="zoom grid-alpha" role="img" aria-label="错误的图集裁框放大"></canvas><p id="old-box" class="note"></p><p id="old-audit" class="note"></p></article>
+<article class="fixed"><h3>修复框</h3><canvas id="fixed-canvas" width="24" height="24" class="zoom grid-alpha" role="img" aria-label="修复后的图集裁框放大"></canvas><p id="fixed-box" class="note"></p><p id="fixed-audit" class="note"></p></article>
+</div>
+<p id="color-audit" class="focus-proof" role="status"></p>
+<p class="note">棋盘是显示透明的底，不是 PNG 的原色。触框检查把 α 大于 12 的最外缘像素计入；不同像素比较 α 和两边均不透明时的 RGB，每通道容差 2。边缘抗锯齿和系统配色会影响视觉，不用截图当颜色仪器。</p>
+<a id="download-png" download="samples-24.png">另存采样 · 24 × 24 PNG</a>
+</section>
+<section><span class="stage">C / 放回真正使用的大小</span><h2>别只在放大图里看细节</h2>
+<p>暗界面给图标独立浅色键面；这里则在浅纸面检视缩放识别。小尺寸不靠颜色才能分辨。</p>
+<table aria-label="三件真实裁图在不同显示尺寸">
+<thead><tr><th>显示大小</th><th>示波</th><th>采样</th><th>标记</th></tr></thead><tbody><tr><th scope="row">16 px</th><td><canvas width="16" height="16" data-specimen="scope" role="img" aria-label="示波 16 像素"></canvas></td><td><canvas width="16" height="16" data-specimen="samples" role="img" aria-label="采样 16 像素"></canvas></td><td><canvas width="16" height="16" data-specimen="marker" role="img" aria-label="标记 16 像素"></canvas></td></tr><tr><th scope="row">24 px</th><td><canvas width="24" height="24" data-specimen="scope" role="img" aria-label="示波 24 像素"></canvas></td><td><canvas width="24" height="24" data-specimen="samples" role="img" aria-label="采样 24 像素"></canvas></td><td><canvas width="24" height="24" data-specimen="marker" role="img" aria-label="标记 24 像素"></canvas></td></tr><tr><th scope="row">32 px</th><td><canvas width="32" height="32" data-specimen="scope" role="img" aria-label="示波 32 像素"></canvas></td><td><canvas width="32" height="32" data-specimen="samples" role="img" aria-label="采样 32 像素"></canvas></td><td><canvas width="32" height="32" data-specimen="marker" role="img" aria-label="标记 32 像素"></canvas></td></tr><tr><th scope="row">48 px · 2×</th><td><canvas width="48" height="48" data-specimen="scope" role="img" aria-label="示波 48 像素"></canvas></td><td><canvas width="48" height="48" data-specimen="samples" role="img" aria-label="采样 48 像素"></canvas></td><td><canvas width="48" height="48" data-specimen="marker" role="img" aria-label="标记 48 像素"></canvas></td></tr></tbody>
+</table><p class="note">48 px 行显示真 2× 栅格；16 和 32 px 行用高质量缩图观察。编辑用24格源，交付可另存真实24或48像素的透明PNG。</p></section>
+</div>
+<section><span class="stage">D / 源文件与复算</span><h2>改源文件，别回头描导出图</h2>
+<ul><li><a download="scope.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNzQ3NDEiIHN0cm9rZS13aWR0aD0iMS42NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxyZWN0IHg9IjMuMjUiIHk9IjQuNSIgd2lkdGg9IjE3LjUiIGhlaWdodD0iMTIuNSIgcng9IjMiLz4KICAgIDxwYXRoIGQ9Ik0xMiAxN3YyLjVtLTQgMGg4Ii8+CiAgICA8cGF0aCBkPSJNNS45IDEwLjhoMS43YzEuMjUgMCAxLjU1LTIuOSAyLjc1LTIuOVMxMiAxMy42IDEzLjMgMTMuNnMxLjc1LTIuOCAyLjk1LTIuOGgxLjg1IiBzdHJva2U9IiMxNDgxNkIiLz4KICA8L2c+Cjwvc3ZnPgo=">另存 示波源 · scope.svg</a></li><li><a download="samples.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNzQ3NDEiIHN0cm9rZS13aWR0aD0iMS42NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00IDE5LjI1aDE2TTYuNCAxMy42NXYyLjk1TTEyIDguMjV2OC4zNW01LjYtNS4ydjUuMiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMTQ4MTZCIj4KICAgIDxjaXJjbGUgY3g9IjYuNCIgY3k9IjExLjMiIHI9IjEuNzIiLz4KICAgIDxjaXJjbGUgY3g9IjEyIiBjeT0iNS44NyIgcj0iMS43MiIvPgogICAgPGNpcmNsZSBjeD0iMTcuNiIgY3k9IjkuMDIiIHI9IjEuNzIiLz4KICA8L2c+Cjwvc3ZnPgo=">另存 采样源 · samples.svg</a></li><li><a download="marker.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNzQ3NDEiIHN0cm9rZS13aWR0aD0iMS42NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik03LjUgMTcuMjVWNC42NWgxMC42NWwtMi41NSAzLjM1IDIuNTUgMy4zNUgxMC4yIi8+CiAgICA8cGF0aCBkPSJNNC4xIDE5LjU1SDIwIi8+CiAgPC9nPgogIDxwYXRoIGQ9Im03LjUgMTcuMDUgMi41NSAyLjUtMi41NSAyLjUtMi41NS0yLjV6IiBmaWxsPSIjMTQ4MTZCIi8+Cjwvc3ZnPgo=">另存 标记源 · marker.svg</a></li>
+<li><a download="atlas.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OCIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDg4IDMyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImtpdC1jbGlwLXNjb3BlIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIC8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImtpdC1jbGlwLXNhbXBsZXMiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0ia2l0LWNsaXAtbWFya2VyIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIC8+PC9jbGlwUGF0aD48L2RlZnM+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgY2xpcC1wYXRoPSJ1cmwoI2tpdC1jbGlwLXNjb3BlKSI+PGc+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0NzQxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS42NSI+PHJlY3QgaGVpZ2h0PSIxMi41IiByeD0iMyIgd2lkdGg9IjE3LjUiIHg9IjMuMjUiIHk9IjQuNSIgLz48cGF0aCBkPSJNIDEyIDE3IHYgMi41IG0gLTQgMCBoIDgiIC8+PHBhdGggZD0iTSA1LjkgMTAuOCBoIDEuNyBjIDEuMjUgMCAxLjU1IC0yLjkgMi43NSAtMi45IFMgMTIgMTMuNiAxMy4zIDEzLjYgcyAxLjc1IC0yLjggMi45NSAtMi44IGggMS44NSIgc3Ryb2tlPSIjMTQ4MTZiIiAvPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDQpIiBjbGlwLXBhdGg9InVybCgja2l0LWNsaXAtc2FtcGxlcykiPjxnPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3NDc0MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNjUiPjxwYXRoIGQ9Ik0gNCAxOS4yNSBoIDE2IE0gNi40IDEzLjY1IHYgMi45NSBNIDEyIDguMjUgdiA4LjM1IG0gNS42IC01LjIgdiA1LjIiIC8+PC9nPjxnIGZpbGw9IiMxNDgxNmIiPjxjaXJjbGUgY3g9IjYuNCIgY3k9IjExLjMiIHI9IjEuNzIiIC8+PGNpcmNsZSBjeD0iMTIiIGN5PSI1Ljg3IiByPSIxLjcyIiAvPjxjaXJjbGUgY3g9IjE3LjYiIGN5PSI5LjAyIiByPSIxLjcyIiAvPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDQpIiBjbGlwLXBhdGg9InVybCgja2l0LWNsaXAtbWFya2VyKSI+PGc+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0NzQxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS42NSI+PHBhdGggZD0iTSA3LjUgMTcuMjUgViA0LjY1IGggMTAuNjUgbCAtMi41NSAzLjM1IDIuNTUgMy4zNSBIIDEwLjIiIC8+PHBhdGggZD0iTSA0LjEgMTkuNTUgSCAyMCIgLz48L2c+PHBhdGggZD0ibSA3LjUgMTcuMDUgMi41NSAyLjUgLTIuNTUgMi41IC0yLjU1IC0yLjUgeiIgZmlsbD0iIzE0ODE2YiIgLz48L2c+PC9nPjwvc3ZnPgo=">另存原图不变的 atlas.svg</a> · SHA-256 <code>98892886183f2aa983441d00f81c503d6b5fa7f9fe095a3af9d9666784c16004</code></li>
+<li><a download="frames.json" href="data:application/json;base64,eyJhc3NldCI6ImF0bGFzLnN2ZyIsImZyYW1lcyI6W3siaCI6MjQsImlkIjoic2NvcGUiLCJwaXZvdCI6WzEyLDEyXSwidyI6MjQsIngiOjQsInkiOjR9LHsiaCI6MjQsImlkIjoic2FtcGxlcyIsInBpdm90IjpbMTIsMTJdLCJ3IjoyNCwieCI6MzIsInkiOjR9LHsiaCI6MjQsImlkIjoibWFya2VyIiwicGl2b3QiOlsxMiwxMl0sInciOjI0LCJ4Ijo2MCwieSI6NH1dLCJoZWlnaHQiOjMyLCJzY2hlbWEiOiJoZXBoYWVzdHVzLmZyYW1lcy52MSIsIndpZHRoIjo4OH0K">另存修复帧表</a> · <a download="legacy-frames-demo.json" href="data:application/json;base64,eyJhc3NldCI6ImF0bGFzLnN2ZyIsImZyYW1lcyI6W3siaCI6MjQsImlkIjoic2NvcGUiLCJwaXZvdCI6WzEyLDEyXSwidyI6MjQsIngiOjQsInkiOjR9LHsiaCI6MjQsImlkIjoic2FtcGxlcyIsInBpdm90IjpbMTIsMTJdLCJ3IjoyNCwieCI6MzksInkiOjR9LHsiaCI6MjQsImlkIjoibWFya2VyIiwicGl2b3QiOlsxMiwxMl0sInciOjI0LCJ4Ijo2MCwieSI6NH1dLCJoZWlnaHQiOjMyLCJzY2hlbWEiOiJoZXBoYWVzdHVzLmZyYW1lcy52MSIsIndpZHRoIjo4OH0K">旧帧表（仅复现错误）</a></li></ul>
+<details><summary>从编辑到复验</summary><p>在编辑器中改独立 SVG，保留24×24画布、有效的安全几何与留边。
+按包内说明生成图集和帧表，用真实导入检查裁边与像素色差。不要在 PNG 上涂改源几何，也不要把有误的旧帧表当作生产素材。</p>
+<p>本页运行在浏览器 Canvas，并不声称等同于 Godot；如果要换目标引擎、滤镜或背景，必须在那个项目重测。</p></details>
+<noscript><p>当前浏览器禁用了脚本，不能导入、切换图层或栅格化。仍可下载上述 SVG 与帧表，按源码说明复现或查看已附的 PNG。</p></noscript>
+</section><footer>三件工程风格图标为原创示范。没有真人美感盲评、真实返工时长或跨设备颜色一致性证据。</footer></main><script>const pack = {"atlas":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OCIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDg4IDMyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImtpdC1jbGlwLXNjb3BlIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIC8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImtpdC1jbGlwLXNhbXBsZXMiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0ia2l0LWNsaXAtbWFya2VyIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIC8+PC9jbGlwUGF0aD48L2RlZnM+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSIgY2xpcC1wYXRoPSJ1cmwoI2tpdC1jbGlwLXNjb3BlKSI+PGc+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0NzQxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS42NSI+PHJlY3QgaGVpZ2h0PSIxMi41IiByeD0iMyIgd2lkdGg9IjE3LjUiIHg9IjMuMjUiIHk9IjQuNSIgLz48cGF0aCBkPSJNIDEyIDE3IHYgMi41IG0gLTQgMCBoIDgiIC8+PHBhdGggZD0iTSA1LjkgMTAuOCBoIDEuNyBjIDEuMjUgMCAxLjU1IC0yLjkgMi43NSAtMi45IFMgMTIgMTMuNiAxMy4zIDEzLjYgcyAxLjc1IC0yLjggMi45NSAtMi44IGggMS44NSIgc3Ryb2tlPSIjMTQ4MTZiIiAvPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDQpIiBjbGlwLXBhdGg9InVybCgja2l0LWNsaXAtc2FtcGxlcykiPjxnPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3NDc0MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNjUiPjxwYXRoIGQ9Ik0gNCAxOS4yNSBoIDE2IE0gNi40IDEzLjY1IHYgMi45NSBNIDEyIDguMjUgdiA4LjM1IG0gNS42IC01LjIgdiA1LjIiIC8+PC9nPjxnIGZpbGw9IiMxNDgxNmIiPjxjaXJjbGUgY3g9IjYuNCIgY3k9IjExLjMiIHI9IjEuNzIiIC8+PGNpcmNsZSBjeD0iMTIiIGN5PSI1Ljg3IiByPSIxLjcyIiAvPjxjaXJjbGUgY3g9IjE3LjYiIGN5PSI5LjAyIiByPSIxLjcyIiAvPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDQpIiBjbGlwLXBhdGg9InVybCgja2l0LWNsaXAtbWFya2VyKSI+PGc+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0NzQxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS42NSI+PHBhdGggZD0iTSA3LjUgMTcuMjUgViA0LjY1IGggMTAuNjUgbCAtMi41NSAzLjM1IDIuNTUgMy4zNSBIIDEwLjIiIC8+PHBhdGggZD0iTSA0LjEgMTkuNTUgSCAyMCIgLz48L2c+PHBhdGggZD0ibSA3LjUgMTcuMDUgMi41NSAyLjUgLTIuNTUgMi41IC0yLjU1IC0yLjUgeiIgZmlsbD0iIzE0ODE2YiIgLz48L2c+PC9nPjwvc3ZnPgo=","atlas_sha":"98892886183f2aa983441d00f81c503d6b5fa7f9fe095a3af9d9666784c16004","fixed":{"marker":{"h":24,"id":"marker","pivot":[12,12],"w":24,"x":60,"y":4},"samples":{"h":24,"id":"samples","pivot":[12,12],"w":24,"x":32,"y":4},"scope":{"h":24,"id":"scope","pivot":[12,12],"w":24,"x":4,"y":4}},"fixed_download":"data:application/json;base64,eyJhc3NldCI6ImF0bGFzLnN2ZyIsImZyYW1lcyI6W3siaCI6MjQsImlkIjoic2NvcGUiLCJwaXZvdCI6WzEyLDEyXSwidyI6MjQsIngiOjQsInkiOjR9LHsiaCI6MjQsImlkIjoic2FtcGxlcyIsInBpdm90IjpbMTIsMTJdLCJ3IjoyNCwieCI6MzIsInkiOjR9LHsiaCI6MjQsImlkIjoibWFya2VyIiwicGl2b3QiOlsxMiwxMl0sInciOjI0LCJ4Ijo2MCwieSI6NH1dLCJoZWlnaHQiOjMyLCJzY2hlbWEiOiJoZXBoYWVzdHVzLmZyYW1lcy52MSIsIndpZHRoIjo4OH0K","old":{"marker":{"h":24,"id":"marker","pivot":[12,12],"w":24,"x":60,"y":4},"samples":{"h":24,"id":"samples","pivot":[12,12],"w":24,"x":39,"y":4},"scope":{"h":24,"id":"scope","pivot":[12,12],"w":24,"x":4,"y":4}},"old_download":"data:application/json;base64,eyJhc3NldCI6ImF0bGFzLnN2ZyIsImZyYW1lcyI6W3siaCI6MjQsImlkIjoic2NvcGUiLCJwaXZvdCI6WzEyLDEyXSwidyI6MjQsIngiOjQsInkiOjR9LHsiaCI6MjQsImlkIjoic2FtcGxlcyIsInBpdm90IjpbMTIsMTJdLCJ3IjoyNCwieCI6MzksInkiOjR9LHsiaCI6MjQsImlkIjoibWFya2VyIiwicGl2b3QiOlsxMiwxMl0sInciOjI0LCJ4Ijo2MCwieSI6NH1dLCJoZWlnaHQiOjMyLCJzY2hlbWEiOiJoZXBoYWVzdHVzLmZyYW1lcy52MSIsIndpZHRoIjo4OH0K","sources":{"marker":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNzQ3NDEiIHN0cm9rZS13aWR0aD0iMS42NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik03LjUgMTcuMjVWNC42NWgxMC42NWwtMi41NSAzLjM1IDIuNTUgMy4zNUgxMC4yIi8+CiAgICA8cGF0aCBkPSJNNC4xIDE5LjU1SDIwIi8+CiAgPC9nPgogIDxwYXRoIGQ9Im03LjUgMTcuMDUgMi41NSAyLjUtMi41NSAyLjUtMi41NS0yLjV6IiBmaWxsPSIjMTQ4MTZCIi8+Cjwvc3ZnPgo=","samples":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNzQ3NDEiIHN0cm9rZS13aWR0aD0iMS42NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00IDE5LjI1aDE2TTYuNCAxMy42NXYyLjk1TTEyIDguMjV2OC4zNW01LjYtNS4ydjUuMiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMTQ4MTZCIj4KICAgIDxjaXJjbGUgY3g9IjYuNCIgY3k9IjExLjMiIHI9IjEuNzIiLz4KICAgIDxjaXJjbGUgY3g9IjEyIiBjeT0iNS44NyIgcj0iMS43MiIvPgogICAgPGNpcmNsZSBjeD0iMTcuNiIgY3k9IjkuMDIiIHI9IjEuNzIiLz4KICA8L2c+Cjwvc3ZnPgo=","scope":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNzQ3NDEiIHN0cm9rZS13aWR0aD0iMS42NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxyZWN0IHg9IjMuMjUiIHk9IjQuNSIgd2lkdGg9IjE3LjUiIGhlaWdodD0iMTIuNSIgcng9IjMiLz4KICAgIDxwYXRoIGQ9Ik0xMiAxN3YyLjVtLTQgMGg4Ii8+CiAgICA8cGF0aCBkPSJNNS45IDEwLjhoMS43YzEuMjUgMCAxLjU1LTIuOSAyLjc1LTIuOVMxMiAxMy42IDEzLjMgMTMuNnMxLjc1LTIuOCAyLjk1LTIuOGgxLjg1IiBzdHJva2U9IiMxNDgxNkIiLz4KICA8L2c+Cjwvc3ZnPgo="}};
+"use strict";
+const ids=["scope","samples","marker"];
+const names={scope:"示波",samples:"采样",marker:"标记"};
+const NS="http://www.w3.org/2000/svg";
+const el=id=>document.getElementById(id);
+const msg=(id,s)=>{el(id).textContent=s;};
+const buffers={};
+const sources={};
+const toggled={scope:true,samples:true,marker:false};
+let mode="fixed";
+let current="samples";
+let density=24;
+
+function image(data) {
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error("本地图像未能解码"));
+    img.src=data;
+  });
+}
+function canvas(w,h) {
+  const box=document.createElement("canvas");
+  box.width=w;box.height=h;
+  return box;
+}
+function output(raw,x,y,w,h,ratio=1) {
+  const target=canvas(w*ratio,h*ratio);
+  const g=target.getContext("2d");
+  g.imageSmoothingEnabled=false;
+  g.drawImage(raw,x*ratio,y*ratio,w*ratio,h*ratio,0,0,w*ratio,h*ratio);
+  return target;
+}
+function region(asset,variant,ratio=1) {
+  const f=pack[variant][asset];
+  return output(buffers[ratio],f.x,f.y,f.w,f.h,ratio);
+}
+function reference(asset,ratio=1) {
+  const target=canvas(24*ratio,24*ratio);
+  target.getContext("2d").drawImage(sources[asset],0,0,target.width,target.height);
+  return target;
+}
+function display(target, tile, smooth=false) {
+  const g=target.getContext("2d");
+  g.clearRect(0,0,target.width,target.height);
+  g.imageSmoothingEnabled=smooth;
+  if(smooth) g.imageSmoothingQuality="high";
+  g.drawImage(tile,0,0,target.width,target.height);
+}
+function pixels(c) {
+  return c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+}
+function stats(a,b) {
+  const one=pixels(a);
+  const two=pixels(b);
+  let edge=0, rgbaDiff=0, opaqueRGB=0, maxAlpha=0, bounds=[a.width,a.height,-1,-1], ink=0;
+  for(let i=0;i<one.length;i+=4) {
+    const x=(i/4)%a.width;
+    const y=Math.floor((i/4)/a.width);
+    const alpha=one[i+3];
+    const beta=two[i+3];
+    if(alpha>12){
+      ink++;
+      bounds=[Math.min(bounds[0],x),Math.min(bounds[1],y),Math.max(bounds[2],x),Math.max(bounds[3],y)];
+      if(x===0||y===0||x===a.width-1||y===a.height-1)edge++;
+    }
+    const d=Math.abs(alpha-beta);
+    maxAlpha=Math.max(maxAlpha,d);
+    let local=0;
+    if(alpha>=250&&beta>=250){
+      for(let k=0;k<3;k++)local=Math.max(local,Math.abs(one[i+k]-two[i+k]));
+      opaqueRGB=Math.max(opaqueRGB,local);
+    }
+    if(d>2||local>2)rgbaDiff++;
+  }
+  return {bounds,ink,edge,rgbaDiff,opaqueRGB,maxAlpha,w:a.width,h:a.height};
+}
+function pushSvg(parent,tag,attrs) {
+  const n=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  parent.appendChild(n);
+  return n;
+}
+function wave() {
+  const svg=el("signal");
+  svg.replaceChildren();
+  const y=t=>87-45*Math.cos(2*Math.PI*1.7*t);
+  for(let x=52;x<=572;x+=52)pushSvg(svg,"line",{x1:x,x2:x,y1:20,y2:152,class:"graticule"});
+  for(let yv=30;yv<=150;yv+=30)pushSvg(svg,"line",{x1:27,x2:600,y1:yv,y2:yv,class:"graticule"});
+  if(toggled.scope){
+    let p=[];
+    for(let i=0;i<=260;i++){
+      const t=i/260;
+      p.push((i?"L":"M")+(29+560*t).toFixed(2)+" "+y(t).toFixed(2));
+    }
+    pushSvg(svg,"path",{d:p.join(" "),class:"signal-line"});
+  }
+  if(toggled.samples){
+    for(let i=0;i<=10;i++){
+      const t=i/10;
+      const x=29+560*t;
+      pushSvg(svg,"line",{x1:x,x2:x,y1:y(t),y2:148,class:"sample-stem"});
+      pushSvg(svg,"circle",{cx:x,cy:y(t),r:4.3,class:"sample-dot"});
+    }
+  }
+  if(toggled.marker){
+    const t=.40,x=29+560*t;
+    pushSvg(svg,"line",{x1:x,x2:x,y1:24,y2:152,class:"marker-line"});
+    pushSvg(svg,"path",{d:"M"+(x-5)+" "+y(t)+"l5-5 5 5-5 5z",class:"marker-dot"});
+  }
+  msg("layers","可见图层："+(ids.filter(k=>toggled[k]).map(k=>names[k]).join("、")||"无")+"。");
+}
+function drawTools(){
+  for(const id of ids){
+    display(el("tool-canvas-"+id),region(id,mode));
+    el("tool-"+id).setAttribute("aria-pressed",String(toggled[id]));
+  }
+  wave();
+}
+function drawComparisons(){
+  const orig=reference(current);
+  const old=region(current,"old");
+  const fixed=region(current,"fixed");
+  display(el("source-canvas"),orig);
+  display(el("old-canvas"),old);
+  display(el("fixed-canvas"),fixed);
+  const a=stats(old,orig), b=stats(fixed,orig);
+  const previous=pack.old[current], next=pack.fixed[current];
+  msg("old-box","源框 ("+previous.x+", "+previous.y+") · "+previous.w+" × "+previous.h);
+  msg("fixed-box","源框 ("+next.x+", "+next.y+") · "+next.w+" × "+next.h);
+  msg("old-audit","透明边：触框像素 "+a.edge+"；与源颜色或透明度不同 "+a.rgbaDiff+" 像素。");
+  msg("fixed-audit","透明边：触框像素 "+b.edge+"；与源颜色或透明度不同 "+b.rgbaDiff+" 像素。");
+  msg("color-audit","正确裁框与独立源矢量相比，重合不透明区 RGB 通道最大差 "+b.opaqueRGB+
+    "；α 通道最大差 "+b.maxAlpha+"（0–255）。全透明 RGB 不计；这里是同一浏览器，不是跨平台色准。");
+  const densityChoice=density/24;
+  const dl=el("download-png");
+  dl.download=current+"-"+density+".png";
+  dl.href=region(current,"fixed",densityChoice).toDataURL("image/png");
+  msg("download-png","另存 "+names[current]+" · "+density+" × "+density+" PNG");
+}
+async function start(){
+  try{
+    const atlas=await image(pack.atlas);
+    if(atlas.naturalWidth!==88||atlas.naturalHeight!==32)throw new Error("图集尺寸与合约不符");
+    for(const ratio of [1,2]){
+      const off=canvas(88*ratio,32*ratio);
+      off.getContext("2d").drawImage(atlas,0,0,off.width,off.height);
+      buffers[ratio]=off;
+    }
+    for(const id of ids) sources[id]=await image(pack.sources[id]);
+    for(const c of document.querySelectorAll("canvas[data-specimen]")){
+      const ratio=c.width>=32?2:1;
+      const tile=region(c.dataset.specimen,"fixed",ratio);
+      display(c,tile,tile.width!==c.width);
+    }
+    for(const id of ids){
+      el("tool-"+id).addEventListener("click",()=>{
+        toggled[id]=!toggled[id];
+        drawTools();
+      });
+    }
+    for(const id of ["fixed","old"]){
+      el("mode-"+id).addEventListener("click",()=>{
+        mode=id;
+        el("mode-fixed").setAttribute("aria-pressed",String(mode==="fixed"));
+        el("mode-old").setAttribute("aria-pressed",String(mode==="old"));
+        msg("mode-info",mode==="old"?"界面正在用旧框。看中间的采样图标，波形与图集原件没变。":
+            "当前用已修框；三件图标均来自实际合并图集。");
+        drawTools();
+      });
+    }
+    el("asset-selector").addEventListener("change",e=>{
+      current=e.target.value;
+      drawComparisons();
+    });
+    el("density-selector").addEventListener("change",e=>{
+      density=Number(e.target.value);
+      drawComparisons();
+    });
+    drawTools();
+    drawComparisons();
+    // Expose only deterministic authored-fixture observations to offline verification.
+    window.signalAtlasEvidence={
+      diagnostics:()=>Object.fromEntries(ids.map(id=>[id,{old:stats(region(id,"old"),reference(id)),
+                                                            fixed:stats(region(id,"fixed"),reference(id))}])),
+      png:(id,size)=>ids.includes(id)&&[24,48].includes(size)
+        ?region(id,"fixed",size/24).toDataURL("image/png"):null
+    };
+    el("gallery-controls").hidden=false;
+    msg("load-status","本地图集已解码并导入 Canvas：88 × 32，三件 24 × 24 区域。");
+    document.documentElement.dataset.ready="true";
+  }catch(error){
+    msg("load-status","未能完成本地导入，先保留原资产。"+error.message);
+    document.documentElement.dataset.ready="failed";
+  }
+}
+start();
+</script></body></html>
